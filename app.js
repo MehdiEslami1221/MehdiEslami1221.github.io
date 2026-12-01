@@ -154,16 +154,18 @@ let width = 0,
   time = 0;
 const pointer = { x: -1000, y: -1000 };
 const tokens = ["{ }", "</>", "01", "=>", "API", "λ"];
-let architectureScene;
+let architectureScene, sceneDensity = 0;
 function resize() {
   if (!ctx) return;
   const bounds = canvas.parentElement.getBoundingClientRect();
-  width = bounds.width;
-  height = bounds.height;
   const density = Math.min(
     window.devicePixelRatio || 1,
-    width < 700 ? 1.25 : 1.5,
+    bounds.width < 700 ? 1.25 : 1.5,
   );
+  if (bounds.width === width && bounds.height === height && density === sceneDensity) return;
+  width = bounds.width;
+  height = bounds.height;
+  sceneDensity = density;
   clearMeteor();
   canvas.width = Math.round(width * density);
   canvas.height = Math.round(height * density);
