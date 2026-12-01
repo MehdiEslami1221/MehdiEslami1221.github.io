@@ -2982,23 +2982,19 @@ html[lang="fa"] .countdown {
   pointer-events: none;
   opacity: 0;
   overflow: hidden;
-  background: radial-gradient(
-    280px circle at var(--light-x) var(--light-y),
-    #bcf36a29,
-    transparent 80%
-  );
 }
+.meteor-reflection::before,
 .meteor-reflection::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  background-image: var(--panel-lights, none);
+  background-blend-mode: screen;
+}
+.meteor-reflection::before { opacity: .20; }
+.meteor-reflection::after {
   padding: 1px;
-  background: radial-gradient(
-    280px circle at var(--light-x) var(--light-y),
-    #d9ffb5,
-    transparent 80%
-  );
   mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -3332,13 +3328,6 @@ body:not(.celebrating) .grain {
   background:
     radial-gradient(ellipse at 12% 25%, #a0ff6406, transparent 50%),
     linear-gradient(90deg, #080a0920, #080a0966 40%, #080a0955 60%, #080a0920);
-}
-.meteor-reflection {
-  background: radial-gradient(330px circle at var(--light-x) var(--light-y), rgba(var(--light-rgb, 188,243,106), .18), transparent 78%);
-  transition: opacity 100ms linear;
-}
-.meteor-reflection::after {
-  background: radial-gradient(330px circle at var(--light-x) var(--light-y), rgba(var(--light-rgb, 188,243,106), .92), transparent 78%);
 }
 .celebration-banner { display: none; }
 body.celebrating {
