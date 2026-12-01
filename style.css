@@ -2932,13 +2932,16 @@ html[lang="fa"] .countdown {
 
 /* Original captures are kept intact; the display treatment matches the dark site. */
 .screenshot-art img,
-.case-image img {
+.case-image img,
+.featured-work figure img,
+.feature-page figure img {
   --capture-invert: 0;
   filter: grayscale(1) invert(var(--capture-invert)) contrast(0.94)
     brightness(0.87) sepia(0.24) hue-rotate(42deg);
 }
 .screenshot-art img[data-capture-tone="light"],
-.case-image img[data-capture-tone="light"] {
+.case-image img[data-capture-tone="light"],
+:is(.featured-work, .feature-page) figure img:is([src="/assets/warehouse.webp"], [src="/assets/warehouse-delivery.webp"]) {
   --capture-invert: 1;
 }
 .resume-grid {
