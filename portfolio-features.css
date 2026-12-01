@@ -1,4 +1,4 @@
-.featured-work, .tools-intro, .feature-page {
+.featured-work, .feature-page {
   padding-block: clamp(2.5rem, 6vw, 6rem);
 }
 .featured-work {
@@ -7,17 +7,17 @@
   align-items: center;
   gap: clamp(1.25rem, 5vw, 4rem);
 }
-.featured-copy h2, .tools-intro h2, .feature-page h1 {
+.featured-copy h2, .feature-page h1 {
   margin: 0;
   font-size: clamp(2rem, 4.5vw, 4rem);
   line-height: 1.35;
 }
-.featured-copy p, .tools-intro p, .feature-page p, .feature-page li {
+.featured-copy p, .feature-page p, .feature-page li {
   max-width: 62ch;
   line-height: 1.95;
   color: var(--muted);
 }
-.featured-copy p, .tools-intro p { margin-block: 1rem 1.5rem; }
+.featured-copy p { margin-block: 1rem 1.5rem; }
 .featured-work figure, .feature-page figure { margin: 0; min-width: 0; }
 .featured-work img, .feature-page figure img {
   display: block;
@@ -29,7 +29,41 @@
 .feature-page section, .feature-page figure, .feature-page .service-list { margin-block: 2rem; }
 .feature-page figcaption { margin-top: .6rem; color: var(--muted); }
 .feature-page .service-tile h2 { font-size: 1.35rem; margin: 0; }
-.home-tool-details > summary { cursor: pointer; color: var(--accent); padding-block: .8rem 2rem; }
+.tools-intro { padding-block-start: clamp(2rem, 5vw, 4rem); }
+.tools-intro-heading, .tools-directory-link {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.tools-intro-heading { justify-content: space-between; flex-wrap: wrap; margin-block-end: 1.2rem; }
+.tools-intro-heading h2 { margin: 0; font-size: clamp(1.65rem, 3vw, 2.6rem); line-height: 1.5; }
+.tools-directory-link { color: var(--accent); min-height: 44px; }
+[dir="rtl"] .tools-directory-link > [aria-hidden] { transform: scaleX(-1); }
+.tool-shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
+.tool-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: clamp(1rem, 2vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(150deg, #172017, #0d110e 78%);
+  color: var(--text, #e8eee7);
+  font-weight: 600;
+  line-height: 1.6;
+}
+.tool-shortcut svg {
+  width: 2rem; height: 2rem; fill: none; stroke: var(--accent);
+  stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.tool-shortcut:hover, .tool-shortcut:focus-visible { border-color: var(--accent); background: #182118; }
+.tool-shortcut:focus-visible, .tools-directory-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.home-tool-details > summary { cursor: pointer; color: var(--muted); font-size: .9rem; padding-block: 1rem 1.5rem; }
+@media (max-width: 720px) {
+  .tool-shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 680px) {
   .featured-work { grid-template-columns: 1fr; }
   .featured-work figure { overflow: hidden; border-radius: 12px; }
