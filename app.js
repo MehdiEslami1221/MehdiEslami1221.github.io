@@ -1257,6 +1257,17 @@ function commandList() {
     })),
   ];
 }
+// Keep legacy tool bookmarks and command-menu navigation usable.
+function revealHomeTool() {
+  const target = document.getElementById(location.hash.slice(1));
+  const details = target?.closest(".home-tool-details");
+  if (details && !details.open) {
+    details.open = true;
+    target.scrollIntoView();
+  }
+}
+window.addEventListener("hashchange", revealHomeTool);
+revealHomeTool();
 function jump(hash) {
   location.hash = hash;
   document

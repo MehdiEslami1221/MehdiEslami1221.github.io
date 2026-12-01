@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a09">
+<meta name="application-name" content="Mehdi Eslami">
+<link rel="manifest" href="/site.webmanifest">
+<style>.app-launch{display:none}</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (!installed || (navigation && navigation.type !== 'navigate')) return;
+  try {
+    if (sessionStorage.getItem('portfolio-launch-seen')) return;
+    sessionStorage.setItem('portfolio-launch-seen', '1');
+  } catch {}
+  try {
+    if (localStorage.getItem('portfolio-motion') === 'paused') root.setAttribute('data-app-motion', 'paused');
+  } catch {}
+  const dismiss = () => {
+    root.removeAttribute('data-app-launch');
+    root.removeAttribute('data-app-motion');
+  };
+  window.__portfolioLaunch = { startedAt: performance.now(), dismiss };
+  root.setAttribute('data-app-launch', '');
+  // A missing stylesheet or controller must never strand visitors on the logo.
+  setTimeout(dismiss, 1800);
+  addEventListener('pageshow', event => { if (event.persisted) dismiss(); });
+})();
+</script>
+<link rel="stylesheet" href="/pwa.css?v=20261122-launch1">
+<script defer src="/pwa.js?v=20261122-launch1"></script>
+<title>سامانهٔ انبار گرگان | مهدی اسلامی</title><meta name="description" content="نمونه‌کار یک سامانهٔ محلی و فارسی برای یک انباردار. ببینید ورود کالا، تحویل به واحدها و ثبت گردش موجودی چگونه در یک سند قابل پیگیری به هم متصل می‌شوند."><meta name="author" content="Mehdi Eslami"><meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mehdieslami.ir/fa/projects/gorgan-warehouse/"><link rel="alternate" hreflang="en" href="https://mehdieslami.ir/projects/gorgan-warehouse/"><link rel="alternate" hreflang="fa" href="https://mehdieslami.ir/fa/projects/gorgan-warehouse/"><link rel="alternate" hreflang="x-default" href="https://mehdieslami.ir/projects/gorgan-warehouse/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mehdi Eslami"><meta property="og:title" content="سامانهٔ انبار گرگان | مهدی اسلامی"><meta property="og:description" content="نمونه‌کار یک سامانهٔ محلی و فارسی برای یک انباردار. ببینید ورود کالا، تحویل به واحدها و ثبت گردش موجودی چگونه در یک سند قابل پیگیری به هم متصل می‌شوند."><meta property="og:url" content="https://mehdieslami.ir/fa/projects/gorgan-warehouse/"><meta property="og:locale" content="fa_IR"><meta property="og:locale:alternate" content="en_US"><meta property="og:image" content="https://mehdieslami.ir/assets/social-cover.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="مهدی اسلامی؛ توسعه‌دهنده وب، جاوا و اندروید">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="سامانهٔ انبار گرگان | مهدی اسلامی"><meta name="twitter:description" content="نمونه‌کار یک سامانهٔ محلی و فارسی برای یک انباردار. ببینید ورود کالا، تحویل به واحدها و ثبت گردش موجودی چگونه در یک سند قابل پیگیری به هم متصل می‌شوند."><meta name="twitter:image" content="https://mehdieslami.ir/assets/social-cover.webp"><meta name="twitter:image:alt" content="مهدی اسلامی؛ توسعه‌دهنده وب، جاوا و اندروید">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/IRANSansX-Regular.woff2"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=20261122-logo1" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/style.css?v=20261122-studio1"><link rel="stylesheet" href="/services.css?v=20261122-studio1">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mehdieslami.ir/#website",
+      "url": "https://mehdieslami.ir/",
+      "name": "Mehdi Eslami",
+      "alternateName": [
+        "مهدی اسلامی",
+        "mehdieslami.ir"
+      ],
+      "inLanguage": [
+        "en",
+        "fa"
+      ],
+      "publisher": {
+        "@id": "https://mehdieslami.ir/#me"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mehdieslami.ir/#me",
+      "name": "مهدی اسلامی",
+      "alternateName": [
+        "Mehdi Eslami"
+      ],
+      "url": "https://mehdieslami.ir/",
+      "image": "https://mehdieslami.ir/assets/portrait.webp",
+      "jobTitle": "توسعه‌دهنده نرم‌افزار",
+      "description": "وب‌سایت مهدی اسلامی، برنامه‌نویس جاوا، وب و اندروید. مشاهدهٔ نمونه‌کارها، دریافت رزومه و تماس برای طراحی سایت، ساخت سامانه و توسعهٔ بک‌اند با Spring Boot.",
+      "knowsAbout": [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Next.js",
+        "Web development",
+        "Android",
+        "Kotlin"
+      ],
+      "sameAs": [
+        "https://github.com/MehdiEslami1221",
+        "https://www.linkedin.com/in/mehdi-eslami/",
+        "https://www.instagram.com/mage.code/",
+        "https://t.me/Mr_MehdiEslami"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mehdieslami.ir/fa/projects/gorgan-warehouse/#page",
+      "url": "https://mehdieslami.ir/fa/projects/gorgan-warehouse/",
+      "name": "سامانهٔ انبار گرگان",
+      "description": "نمونه‌کار یک سامانهٔ محلی و فارسی برای یک انباردار. ببینید ورود کالا، تحویل به واحدها و ثبت گردش موجودی چگونه در یک سند قابل پیگیری به هم متصل می‌شوند.",
+      "inLanguage": "fa",
+      "author": {
+        "@id": "https://mehdieslami.ir/#me"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/portfolio-features.css"></head><body class="service-page"><div class="app-launch" aria-hidden="true">
+  <div class="app-launch-content">
+    <div class="app-launch-emblem"><img src="/assets/logo.svg" width="136" height="100" alt="" fetchpriority="high"></div>
+    <p class="app-launch-name" data-en="Mehdi Eslami" data-fa="مهدی اسلامی">مهدی اسلامی</p>
+    <p class="app-launch-role" data-en="Software Developer" data-fa="توسعه‌دهندهٔ نرم‌افزار">توسعه‌دهندهٔ نرم‌افزار</p>
+    <span class="app-launch-line"></span>
+  </div>
+  <span class="app-launch-domain" dir="ltr">mehdieslami.ir</span>
+</div>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="wrap service-header"><a class="service-brand" href="/fa/"><img width="48" height="36" src="/assets/logo.svg" alt="">مهدی اسلامی</a>
+<a class="service-switch" href="/projects/gorgan-warehouse/" hreflang="en" lang="en">English</a></header>
+<main id="main" class="wrap feature-page"><h1>سامانهٔ انبار گرگان</h1><p>نمونه‌کار یک سامانهٔ محلی و فارسی برای یک انباردار. ببینید ورود کالا، تحویل به واحدها و ثبت گردش موجودی چگونه در یک سند قابل پیگیری به هم متصل می‌شوند.</p>
+    <figure><img src="/assets/warehouse.webp" alt="داشبورد انبار و خلاصهٔ موجودی کالاهای نمونه"><figcaption>نمای داشبورد انبار با داده‌های نمونه.</figcaption></figure>
+    <section><h2>از ورود کالا تا تحویل به واحد</h2>
+    <ol><li>کالاهای دریافتی و تعداد هرکدام را در سند ورود ثبت کنید.</li>
+    <li>برای تحویل کالا، کارمند و واحد دریافت‌کننده را مشخص کنید و مقدار خروج هر کالا را بنویسید.</li>
+    <li>رسید شماره‌دار را چاپ کنید و سابقهٔ سند را در گزارش گردش کالا ببینید.</li></ol></section>
+    <figure><img loading="lazy" src="/assets/warehouse-delivery.webp" alt="فرم ثبت سند خروج و تحویل کالا در سامانهٔ انبار"><figcaption>محیط ثبت تحویل کالا در نسخهٔ محلی با پایگاه دادهٔ آزمایشی.</figcaption></figure>
+    <section><h2>هماهنگ نگه‌داشتن سند و موجودی</h2>
+    <p>هر سند می‌تواند چند ردیف کالا داشته باشد. ردیف‌ها و تغییر موجودی در یک تراکنش SQLite ثبت می‌شوند. اگر حتی یک ردیف بیش از موجودی درخواست کند، کل عملیات لغو می‌شود تا انباردار مقدار را اصلاح کند و سند را دوباره ثبت کند.</p></section>
+    <a class="button primary" href="/fa/#project-warehouse">آزمایش ورود و خروج کالا</a>
+    <a class="text-link" href="https://github.com/MehdiEslami1221/gorgan-warehouse">مشاهدهٔ کد پروژه</a></main>
+<footer class="wrap service-footer"><a href="/fa/">صفحهٔ اصلی</a>
+<a href="/fa/services/website-development/">طراحی و توسعهٔ سایت</a> <a href="/fa/services/custom-web-applications/">برنامه‌نویسی اختصاصی وب</a> <a href="/fa/services/java-spring-boot/">بک‌اند جاوا و Spring Boot</a> <a href="/fa/services/android-development/">توسعهٔ اپلیکیشن اندروید</a>
+<a href="/fa/#contact">تماس</a></footer></body></html>

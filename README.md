@@ -14,15 +14,15 @@ npm test
 npm run dev
 ```
 
-Open the printed URL (normally http://127.0.0.1:8000). A plain static HTTP server also works. `npm run build` refreshes homepage metadata, regenerates `fa/index.html`, creates ten localized service pages and rebuilds the eighteen-URL sitemap; commit the generated files so GitHub Pages needs no build step. `.nojekyll` preserves the static output. Keep `CNAME` when deploying.
+Open the printed URL (normally http://127.0.0.1:8000). A plain static HTTP server also works. `npm run build` refreshes homepage metadata, regenerates `fa/index.html`, creates ten localized service pages and rebuilds the localized sitemap; commit the generated files so GitHub Pages needs no build step. `.nojekyll` preserves the static output. Keep `CNAME` when deploying.
 
 ## Homepage priorities
 
-The homepage leads with the introduction, development services and selected
+The homepage leads with the introduction, featured warehouse case study, development services and selected
 projects, followed by recent blog posts, about/skills, résumé downloads and contact. Services are
 ordered as website development, custom web applications, Java/Spring Boot and
 Android. After contact come Programmer’s Day and its quote card, then the free tools:
-the image/profile discovery pair (image first), date tools and the JSON/text/contrast lab. Preserve this source order in both languages and
+a tools directory link and an expandable preview containing the image/profile discovery pair, date tools and the JSON/text/contrast lab. Preserve this source order in both languages and
 keep the existing card styles, anchors and generated discovery markers.
 
 ## What visitors can do

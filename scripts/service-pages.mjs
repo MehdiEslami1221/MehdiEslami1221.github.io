@@ -107,16 +107,23 @@ function graph(lang, service) {
   };
 }
 export function serviceHead(lang, service) {
-  const meta = service ? service[lang] : overviewSEO[lang],
-    path = servicePath(lang, service?.slug);
+  const meta = service ? service[lang] : overviewSEO[lang];
+  return pageHead(lang, meta, {
+    en: servicePath("en", service?.slug),
+    fa: servicePath("fa", service?.slug),
+  }, graph(lang, service));
+}
+
+export function pageHead(lang, meta, paths, schema) {
+  const path = paths[lang];
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a09">
 ${launchHead()}
 <title>${e(meta.title)}</title><meta name="description" content="${e(meta.description)}"><meta name="author" content="Mehdi Eslami"><meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="${SITE_URL + path}"><link rel="alternate" hreflang="en" href="${SITE_URL + servicePath("en", service?.slug)}"><link rel="alternate" hreflang="fa" href="${SITE_URL + servicePath("fa", service?.slug)}"><link rel="alternate" hreflang="x-default" href="${SITE_URL + servicePath("en", service?.slug)}">
+<link rel="canonical" href="${SITE_URL + path}"><link rel="alternate" hreflang="en" href="${SITE_URL + paths.en}"><link rel="alternate" hreflang="fa" href="${SITE_URL + paths.fa}"><link rel="alternate" hreflang="x-default" href="${SITE_URL + paths.en}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Mehdi Eslami"><meta property="og:title" content="${e(meta.title)}"><meta property="og:description" content="${e(meta.description)}"><meta property="og:url" content="${SITE_URL + path}"><meta property="og:locale" content="${lang === "fa" ? "fa_IR" : "en_US"}"><meta property="og:locale:alternate" content="${lang === "fa" ? "en_US" : "fa_IR"}"><meta property="og:image" content="${SITE_URL}/assets/social-cover.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${e(HOME_SEO[lang].imageAlt)}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${e(meta.title)}"><meta name="twitter:description" content="${e(meta.description)}"><meta name="twitter:image" content="${SITE_URL}/assets/social-cover.webp"><meta name="twitter:image:alt" content="${e(HOME_SEO[lang].imageAlt)}">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="${lang === "fa" ? "/assets/fonts/IRANSansX-Regular.woff2" : "/assets/vazirmatn.woff2"}"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=20261122-logo1" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/style.css?v=20261122-studio1"><link rel="stylesheet" href="/services.css?v=20261122-studio1">
-<script type="application/ld+json">${json(graph(lang, service))}</script>`;
+<script type="application/ld+json">${json(schema)}</script>`;
 }
 export function serviceTile(service, lang, bilingual = false) {
   const t = service[lang],
