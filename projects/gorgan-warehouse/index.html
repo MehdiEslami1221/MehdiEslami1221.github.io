@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080a09">
+<meta name="application-name" content="Mehdi Eslami">
+<link rel="manifest" href="/site.webmanifest">
+<style>.app-launch{display:none}</style>
+<script>
+(() => {
+  const root = document.documentElement;
+  const installed = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (!installed || (navigation && navigation.type !== 'navigate')) return;
+  try {
+    if (sessionStorage.getItem('portfolio-launch-seen')) return;
+    sessionStorage.setItem('portfolio-launch-seen', '1');
+  } catch {}
+  try {
+    if (localStorage.getItem('portfolio-motion') === 'paused') root.setAttribute('data-app-motion', 'paused');
+  } catch {}
+  const dismiss = () => {
+    root.removeAttribute('data-app-launch');
+    root.removeAttribute('data-app-motion');
+  };
+  window.__portfolioLaunch = { startedAt: performance.now(), dismiss };
+  root.setAttribute('data-app-launch', '');
+  // A missing stylesheet or controller must never strand visitors on the logo.
+  setTimeout(dismiss, 1800);
+  addEventListener('pageshow', event => { if (event.persisted) dismiss(); });
+})();
+</script>
+<link rel="stylesheet" href="/pwa.css?v=20261122-launch1">
+<script defer src="/pwa.js?v=20261122-launch1"></script>
+<title>Gorgan Warehouse | Mehdi Eslami</title><meta name="description" content="A local Persian inventory application for one operator. Follow a stock receipt through departmental delivery and see how each document updates the ledger."><meta name="author" content="Mehdi Eslami"><meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://mehdieslami.ir/projects/gorgan-warehouse/"><link rel="alternate" hreflang="en" href="https://mehdieslami.ir/projects/gorgan-warehouse/"><link rel="alternate" hreflang="fa" href="https://mehdieslami.ir/fa/projects/gorgan-warehouse/"><link rel="alternate" hreflang="x-default" href="https://mehdieslami.ir/projects/gorgan-warehouse/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mehdi Eslami"><meta property="og:title" content="Gorgan Warehouse | Mehdi Eslami"><meta property="og:description" content="A local Persian inventory application for one operator. Follow a stock receipt through departmental delivery and see how each document updates the ledger."><meta property="og:url" content="https://mehdieslami.ir/projects/gorgan-warehouse/"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="fa_IR"><meta property="og:image" content="https://mehdieslami.ir/assets/social-cover.webp"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Mehdi Eslami — web, Java and Android developer">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gorgan Warehouse | Mehdi Eslami"><meta name="twitter:description" content="A local Persian inventory application for one operator. Follow a stock receipt through departmental delivery and see how each document updates the ledger."><meta name="twitter:image" content="https://mehdieslami.ir/assets/social-cover.webp"><meta name="twitter:image:alt" content="Mehdi Eslami — web, Java and Android developer">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/vazirmatn.woff2"><link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/assets/favicon.svg?v=20261122-logo1" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/style.css?v=20261122-studio1"><link rel="stylesheet" href="/services.css?v=20261122-studio1">
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://mehdieslami.ir/#website",
+      "url": "https://mehdieslami.ir/",
+      "name": "Mehdi Eslami",
+      "alternateName": [
+        "مهدی اسلامی",
+        "mehdieslami.ir"
+      ],
+      "inLanguage": [
+        "en",
+        "fa"
+      ],
+      "publisher": {
+        "@id": "https://mehdieslami.ir/#me"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://mehdieslami.ir/#me",
+      "name": "Mehdi Eslami",
+      "alternateName": [
+        "مهدی اسلامی"
+      ],
+      "url": "https://mehdieslami.ir/",
+      "image": "https://mehdieslami.ir/assets/portrait.webp",
+      "jobTitle": "Software Developer",
+      "description": "Mehdi Eslami, software developer working with Java, Spring Boot, Next.js and Android. View projects, download a résumé or get in touch about a project.",
+      "knowsAbout": [
+        "Java",
+        "Spring Boot",
+        "REST APIs",
+        "Next.js",
+        "Web development",
+        "Android",
+        "Kotlin"
+      ],
+      "sameAs": [
+        "https://github.com/MehdiEslami1221",
+        "https://www.linkedin.com/in/mehdi-eslami/",
+        "https://www.instagram.com/mage.code/",
+        "https://t.me/Mr_MehdiEslami"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://mehdieslami.ir/projects/gorgan-warehouse/#page",
+      "url": "https://mehdieslami.ir/projects/gorgan-warehouse/",
+      "name": "Gorgan Warehouse",
+      "description": "A local Persian inventory application for one operator. Follow a stock receipt through departmental delivery and see how each document updates the ledger.",
+      "inLanguage": "en",
+      "author": {
+        "@id": "https://mehdieslami.ir/#me"
+      }
+    }
+  ]
+}</script>
+<link rel="stylesheet" href="/portfolio-features.css"></head><body class="service-page"><div class="app-launch" aria-hidden="true">
+  <div class="app-launch-content">
+    <div class="app-launch-emblem"><img src="/assets/logo.svg" width="136" height="100" alt="" fetchpriority="high"></div>
+    <p class="app-launch-name" data-en="Mehdi Eslami" data-fa="مهدی اسلامی">Mehdi Eslami</p>
+    <p class="app-launch-role" data-en="Software Developer" data-fa="توسعه‌دهندهٔ نرم‌افزار">Software Developer</p>
+    <span class="app-launch-line"></span>
+  </div>
+  <span class="app-launch-domain" dir="ltr">mehdieslami.ir</span>
+</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap service-header"><a class="service-brand" href="/"><img width="48" height="36" src="/assets/logo.svg" alt="">Mehdi Eslami</a>
+<a class="service-switch" href="/fa/projects/gorgan-warehouse/" hreflang="fa" lang="fa">فارسی</a></header>
+<main id="main" class="wrap feature-page"><h1>Gorgan Warehouse</h1><p>A local Persian inventory application for one operator. Follow a stock receipt through departmental delivery and see how each document updates the ledger.</p>
+    <figure><img src="/assets/warehouse.webp" alt="Inventory dashboard showing sample stock levels"><figcaption>Warehouse dashboard with demonstration records.</figcaption></figure>
+    <section><h2>From receipt to handover</h2>
+    <ol><li>Record an incoming receipt with the items and quantities received.</li>
+    <li>For a delivery, select the receiving employee and department, then enter the quantities issued.</li>
+    <li>Print the numbered receipt and use the movement report to trace the transaction.</li></ol></section>
+    <figure><img loading="lazy" src="/assets/warehouse-delivery.webp" alt="Delivery document form in the Persian warehouse interface"><figcaption>The delivery workspace in a local demonstration database.</figcaption></figure>
+    <section><h2>Keeping the ledger consistent</h2>
+    <p>One receipt can contain several items. Its lines and stock movements are saved in one SQLite transaction. If a single line would issue more than is available, the entire operation rolls back. The operator can correct the quantity and submit again.</p></section>
+    <a class="button primary" href="/#project-warehouse">Try the stock demo</a>
+    <a class="text-link" href="https://github.com/MehdiEslami1221/gorgan-warehouse">View source code</a></main>
+<footer class="wrap service-footer"><a href="/">Home</a>
+<a href="/services/website-development/">Website development</a> <a href="/services/custom-web-applications/">Custom web applications</a> <a href="/services/java-spring-boot/">Java & Spring Boot APIs</a> <a href="/services/android-development/">Android app development</a>
+<a href="/#contact">Contact</a></footer></body></html>

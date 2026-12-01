@@ -21,3 +21,5 @@ Source revisions used for local execution:
 - `yadban`: `46344a33c7f4090f13d471191cb039ae911b0546`
 
 - `videofetch`: `54b67f9d1762c202f45f62e49e5eb14999505d89`
+
+The warehouse case study also includes `assets/warehouse-delivery.webp`, captured from the delivery workflow in a local checkout of the same warehouse revision using a demonstration database.

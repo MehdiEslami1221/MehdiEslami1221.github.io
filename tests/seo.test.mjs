@@ -25,6 +25,8 @@ const schemas = (html) =>
     ),
   ].map((m) => JSON.parse(m[1]));
 const pages = [
+  { en: "/projects/gorgan-warehouse/", fa: "/fa/projects/gorgan-warehouse/" },
+  { en: "/tools/", fa: "/fa/tools/" },
   {en:"/tools/date-converter/",fa:"/fa/tools/date-converter/"},
   {en:"/tools/image-optimizer/",fa:"/fa/tools/image-optimizer/"},
   {en:profilePath("en"),fa:profilePath("fa")},
@@ -82,12 +84,12 @@ test("Every localized page has a unique title, self canonical and reciprocal lan
         path,
       );
     }
-  assert.equal(titles.size, 18);
+  assert.equal(titles.size, pages.length * 2);
 });
-test("All eighteen pages are in the sitemap and all local HTML links and resources resolve", async () => {
+test("All localized pages are in the sitemap and all local HTML links and resources resolve", async () => {
   const sitemap = await readFile("sitemap.xml", "utf8");
   const locs = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(new Set(locs).size, 18);
+  assert.equal(new Set(locs).size, pages.length * 2);
   for (const pair of pages)
     for (const lang of ["en", "fa"]) {
       const path = pair[lang],

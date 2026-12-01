@@ -21,6 +21,7 @@ import { imagePath } from "../content/image.mjs";
 import { homeDateSection } from "../date-markup.mjs";
 import { renderDatePage } from "./date-pages.mjs";
 import { datePath } from "../content/date.mjs";
+import { portfolioPages, renderPortfolioPage } from "./portfolio-pages.mjs";
 const escape = escapeHTML;
 const decode = (s) =>
   s
@@ -174,6 +175,14 @@ for (const lang of ["en", "fa"]) {
   const path = datePath(lang).slice(1);
   await mkdir(path, { recursive: true });
   await writeFile(path + "index.html", renderDatePage(lang));
+}
+for (const page of portfolioPages) {
+  pairs.push([page.en, page.fa]);
+  for (const lang of ["en", "fa"]) {
+    const dir = page[lang].slice(1);
+    await mkdir(dir, { recursive: true });
+    await writeFile(dir + "index.html", renderPortfolioPage(page, lang));
+  }
 }
 const alternatives = (pair) =>
   ["en", "fa", "x-default"]
