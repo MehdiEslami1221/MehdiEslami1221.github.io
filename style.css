@@ -1100,9 +1100,15 @@ html {
 body {
   overflow-x: clip;
 }
-.network-viewport {
+/* Keep both decorative layers anchored as mobile browser controls expand or retract. */
+.network-viewport, .grain {
   position: fixed;
-  inset: 0;
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  transform: translateZ(0);
+}
+.network-viewport {
   overflow: hidden;
   pointer-events: none;
   z-index: -2;
