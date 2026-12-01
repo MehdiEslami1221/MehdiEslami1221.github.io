@@ -956,7 +956,8 @@ const projectData = {
   },
   warehouse: {
     image: "warehouse",
-    name: "Gorgan Warehouse",
+    name: "Advanced Municipal Warehouse Management System",
+    nameFa: "سامانهٔ پیشرفته انبارداری شهرداری",
     stack: "Next.js · TypeScript · SQLite · Inventory",
     problem: [
       "Stock receipts, inventory and staff handovers.",
@@ -1033,7 +1034,7 @@ function renderProject(id) {
   if (!p) return;
   const phrase = (pair) => escapeHTML(tr(...pair));
   $("#project-content").innerHTML =
-    `<h2 id="project-title">${escapeHTML(p.name)}</h2><p class="project-stack" dir="ltr">${p.stack}</p>${p.image ? `<figure class="case-image"><img src="/assets/${p.image}.webp" width="1348" height="${["warehouse", "yadban", "videofetch"].includes(p.image) ? 850 : 925}" data-capture-tone="${p.image === "videofetch" ? "dark" : "light"}" alt="${escapeHTML(tr("Capture of the running project interface", "تصویر رابط واقعی پروژه در حال اجرا"))}"><figcaption>${p.image === "videofetch" ? tr("Interface preview; backend disconnected.", "پیش‌نمایش رابط کاربری؛ بدون اتصال به بک‌اند.") : tr("Project preview with sample data.", "پیش‌نمایش پروژه با اطلاعات نمونه.")}</figcaption></figure>` : ""}<p class="case-lead">${phrase(p.problem)}</p><p>${phrase(p.story)}</p><div class="case-grid"><div><h3>${tr("Implementation", "نکتهٔ فنی")}</h3><p>${phrase(p.decision)}</p></div><div><h3>${tr("Current scope", "محدودهٔ فعلی")}</h3><p>${phrase(p.scope)}</p></div></div>${["dearlater", "didgah", "warehouse"].includes(id) ? `<section class="mini-demo"><h3>${tr("Try a short demo", "نمونهٔ تعاملی")}</h3><p class="small muted">${tr("Browser-only demonstration. It does not send messages or save real project records.", "این نمونه فقط در مرورگر اجرا می‌شود؛ پیامی ارسال نمی‌کند و اطلاعات واقعی پروژه را تغییر نمی‌دهد.")}</p>${demoMarkup(id)}</section>` : ""}<div class="tool-actions"><a class="button primary" href="https://github.com/MehdiEslami1221/${p.repo}" target="_blank" rel="noopener noreferrer">${tr("View source code", "مشاهدهٔ کد پروژه")}</a><button type="button" class="button secondary" id="share-project">${tr("Copy project link", "کپی لینک پروژه")}</button></div>`;
+    `<h2 id="project-title">${escapeHTML(tr(p.name, p.nameFa ?? p.name))}</h2><p class="project-stack" dir="ltr">${p.stack}</p>${p.image ? `<figure class="case-image"><img src="/assets/${p.image}.webp" width="1348" height="${["warehouse", "yadban", "videofetch"].includes(p.image) ? 850 : 925}" data-capture-tone="${p.image === "videofetch" ? "dark" : "light"}" alt="${escapeHTML(tr("Capture of the running project interface", "تصویر رابط واقعی پروژه در حال اجرا"))}"><figcaption>${p.image === "videofetch" ? tr("Interface preview; backend disconnected.", "پیش‌نمایش رابط کاربری؛ بدون اتصال به بک‌اند.") : tr("Project preview with sample data.", "پیش‌نمایش پروژه با اطلاعات نمونه.")}</figcaption></figure>` : ""}<p class="case-lead">${phrase(p.problem)}</p><p>${phrase(p.story)}</p><div class="case-grid"><div><h3>${tr("Implementation", "نکتهٔ فنی")}</h3><p>${phrase(p.decision)}</p></div><div><h3>${tr("Current scope", "محدودهٔ فعلی")}</h3><p>${phrase(p.scope)}</p></div></div>${["dearlater", "didgah", "warehouse"].includes(id) ? `<section class="mini-demo"><h3>${tr("Try a short demo", "نمونهٔ تعاملی")}</h3><p class="small muted">${tr("Browser-only demonstration. It does not send messages or save real project records.", "این نمونه فقط در مرورگر اجرا می‌شود؛ پیامی ارسال نمی‌کند و اطلاعات واقعی پروژه را تغییر نمی‌دهد.")}</p>${demoMarkup(id)}</section>` : ""}<div class="tool-actions"><a class="button primary" href="https://github.com/MehdiEslami1221/${p.repo}" target="_blank" rel="noopener noreferrer">${tr("View source code", "مشاهدهٔ کد پروژه")}</a><button type="button" class="button secondary" id="share-project">${tr("Copy project link", "کپی لینک پروژه")}</button></div>`;
   $("#project-dialog").setAttribute("aria-labelledby", "project-title");
   $("#share-project").addEventListener("click", () =>
     copyText(
@@ -1264,7 +1265,7 @@ function commandList() {
     },
     ...Object.entries(projectData).map(([id, p]) => ({
       en: p.name,
-      fa: p.name,
+      fa: p.nameFa ?? p.name,
       keys: "project پروژه " + p.stack,
       run: () => openProject(id),
     })),
