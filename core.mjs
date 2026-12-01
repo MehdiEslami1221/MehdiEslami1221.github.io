@@ -108,12 +108,13 @@ export function meteorPose(shot, age) {
     length = Math.hypot(shot.dx, shot.dy);
   const x = shot.x + shot.dx * progress,
     y = shot.y + shot.dy * progress;
+  const fade = Math.min(1, age / 0.3, (shot.duration - age) / 0.5);
   return {
     x,
     y,
     tailX: x - (shot.dx / length) * shot.tail,
     tailY: y - (shot.dy / length) * shot.tail,
-    alpha: Math.min(1, age / 0.3, (shot.duration - age) / 0.5) * 0.62,
+    alpha: fade * fade * (3 - 2 * fade) * 0.62,
   };
 }
 // Clamp to the nearest point on the panel, so only panels near the light react.
@@ -129,4 +130,18 @@ export function meteorReflection(rect, pose, radius = 260) {
     y: pose.y - rect.top,
     strength: proximity * proximity * pose.alpha,
   };
+}
+
+// Relative illuminance on a plane: inverse-square distance times incidence cosine.
+// Taper the faint outer quarter to zero at the finite rendering radius.
+const lightStops = [0, .125, .25, .375, .5, .75, .875, 1].map(fraction => {
+  const edge = Math.min(1, 4 * (1 - fraction));
+  return { percent: fraction * 100, gain: edge * edge * (3 - 2 * edge) / (1 + 16 * fraction * fraction) ** 1.5 };
+});
+
+export function panelLightGradient(x, y, radius, rgb, alpha) {
+  const stops = lightStops.map(({ percent, gain }) =>
+    `rgba(${rgb},${(alpha * gain).toFixed(4)}) ${percent}%`
+  );
+  return `radial-gradient(circle ${radius}px at ${x.toFixed(1)}px ${y.toFixed(1)}px, ${stops.join(",")})`;
 }

@@ -7,12 +7,13 @@ import {
   planMeteor,
   meteorPose,
   meteorReflection,
-} from "./core.mjs?v=20261128-architecture1";
+  panelLightGradient,
+} from "./core.mjs?v=20261201-light1";
 import { HOME_SEO, SITE_URL, homeSchema } from "./seo.mjs?v=20261123-copy1";
 import { quotes } from "./content/quotes.mjs?v=20261124-quotes1";
 import { createQuoteRotation, QUOTE_INTERVAL } from "./quote-rotation.mjs?v=20261124-ring1";
 import { createBlogSection } from "./blog.js?v=20261127-space1";
-import { createArchitectureScene, drawArchitectureScene } from "./architecture-scene.mjs?v=20261128-architecture1";
+import { createArchitectureScene, drawArchitectureScene } from "./architecture-scene.mjs?v=20261201-light1";
 ("use strict");
 const $ = (selector) => document.querySelector(selector);
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -149,6 +150,7 @@ let width = 0,
   paths = [],
   raf = 0,
   last = 0,
+  nextFrameAt = 0,
   time = 0;
 const pointer = { x: -1000, y: -1000 };
 const tokens = ["{ }", "</>", "01", "=>", "API", "λ"];
@@ -340,7 +342,7 @@ function drawLivingField() {
   ctx.restore();
 }
 // Include asynchronously rendered cards; one overlay per outer panel.
-const panelSelector = ".project, .service-tile, .blog-post-card, .day-card, .lab-surface, .resume-card, #project-form, .profile-discovery, .date-discovery, .quote-panel, .portrait-frame";
+const panelSelector = ".project, .service-tile, .blog-post-card, .day-card, .lab-surface, .resume-card, #project-form, .profile-discovery, .date-discovery, .quote-panel, .portrait-frame, .tool-shortcut, .featured-work figure";
 const reflectivePanels = [];
 function registerPanels(scope = document) {
   const candidates = [...scope.querySelectorAll(panelSelector)];
@@ -365,7 +367,9 @@ const panelObserver = new MutationObserver(records => {
 panelObserver.observe(document.querySelector("main"), { childList: true, subtree: true });
 let activeMeteor = null,
   nextMeteorAt = 7 + Math.random() * 4,
-  lastLightMeasure = -1;
+  lastLightMeasure = -1,
+  measuredScrollX = 0,
+  measuredScrollY = 0;
 function clearMeteor() {
   activeMeteor = null;
   nextMeteorAt = time + 7 + Math.random() * 4;
@@ -387,9 +391,6 @@ function drawMeteor() {
   const pose = meteorPose(activeMeteor, time - activeMeteor.started);
   if (!pose) {
     activeMeteor = null;
-    reflectivePanels.forEach(({ light }) => {
-      light.style.opacity = "0";
-    });
     return null;
   }
   const { x, y, tailX, tailY, alpha } = pose;
@@ -418,10 +419,10 @@ function drawMeteor() {
     const fragment = meteorPose(activeMeteor, time - activeMeteor.started - i * .045);
     if (!fragment) continue;
     fragment.y += Math.sin(i * 6.7) * i * 2;
-    fragment.alpha *= .45;
+    fragment.alpha *= .45 * (1 - i / 6);
     ctx.fillStyle = `rgba(204,246,171,${fragment.alpha})`;
     ctx.fillRect(fragment.x, fragment.y, 1.4, 1.4);
-    lights.push({ ...fragment, rgb: "188,243,106" });
+    lights.push({ ...fragment, alpha: fragment.alpha * .35, rgb: "188,243,106" });
   }
   return lights;
 }
@@ -430,24 +431,31 @@ function updateReflections(lights) {
     reflectivePanels.forEach(({ light }) => light.style.opacity = "0");
     return;
   }
-  // Rectangles track scrolling and newly mounted cards, at most ten times/second.
+  const scrollX = window.scrollX, scrollY = window.scrollY;
   if (lastLightMeasure < 0 || time - lastLightMeasure >= .1) {
-    reflectivePanels.forEach(panel => panel.rect = panel.element.getBoundingClientRect());
+    reflectivePanels.forEach(panel => panel.rect = panel.light.getBoundingClientRect());
+    measuredScrollX = scrollX;
+    measuredScrollY = scrollY;
     lastLightMeasure = time;
   }
-  for (const { element, light, rect } of reflectivePanels) {
-    if (!rect || !rect.width || !rect.height || rect.bottom < 0 || rect.top > height || element.hidden) {
-      light.style.opacity = "0"; continue;
+  const radius = width < 700 ? 210 : 310;
+  for (const { light, rect } of reflectivePanels) {
+    const layers = [];
+    if (rect && rect.width && rect.height) {
+      const left = rect.left + measuredScrollX - scrollX;
+      const top = rect.top + measuredScrollY - scrollY;
+      const bounds = { left, top, right: left + rect.width, bottom: top + rect.height };
+      if (bounds.bottom >= 0 && top <= height) {
+        for (const source of lights) {
+          const hit = meteorReflection(bounds, source, radius);
+          // Distance to the rectangle only culls. The gradient accounts for
+          // distance at each pixel, so the edge does not attenuate it twice.
+          if (hit.strength > 0) layers.push(panelLightGradient(hit.x, hit.y, radius, source.rgb, source.alpha));
+        }
+      }
     }
-    let strongest = { strength: 0, x: 0, y: 0, rgb: "188,243,106" };
-    for (const source of lights) {
-      const reflection = meteorReflection(rect, source, width < 700 ? 210 : 310);
-      if (reflection.strength > strongest.strength) strongest = { ...reflection, rgb: source.rgb };
-    }
-    light.style.setProperty("--light-x", `${strongest.x.toFixed(1)}px`);
-    light.style.setProperty("--light-y", `${strongest.y.toFixed(1)}px`);
-    light.style.setProperty("--light-rgb", strongest.rgb);
-    light.style.opacity = Math.min(1, strongest.strength * 1.5).toFixed(3);
+    if (layers.length) light.style.setProperty("--panel-lights", layers.join(","));
+    light.style.opacity = layers.length ? "1" : "0";
   }
 }
 // The portal is a design motif, not a claim of an observed astrophysical wormhole.
@@ -535,7 +543,9 @@ function frame(timestamp) {
   raf = 0;
   if (paused || document.hidden || !ctx) return;
   const interval = width < 700 ? 1000 / 24 : 1000 / 30;
-  if (timestamp - last >= interval) {
+  if (timestamp + .5 >= nextFrameAt) {
+    nextFrameAt += interval;
+    if (nextFrameAt <= timestamp) nextFrameAt = timestamp + interval;
     time += Math.min((timestamp - last) / 1000, 0.1);
     draw();
     last = timestamp;
@@ -545,6 +555,7 @@ function frame(timestamp) {
 function start() {
   if (!raf && !paused && !document.hidden && ctx) {
     last = performance.now();
+    nextFrameAt = last + (width < 700 ? 1000 / 24 : 1000 / 30);
     raf = requestAnimationFrame(frame);
   }
 }

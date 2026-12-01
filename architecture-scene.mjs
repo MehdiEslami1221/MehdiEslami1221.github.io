@@ -52,12 +52,12 @@ export function createArchitectureScene(width, height) {
       ]);
       const branches = [-1, 1].map((direction) => route([
         junction,
-        { x: x(mobile ? .24 : .27), y },
         { x: x(mobile ? .29 : .31), y: y + direction * span * .65 },
         { x: x(mobile ? .37 : .40), y: y + direction * span * .65 },
       ]));
       circuits.push({
         trunk, branches, junction,
+        paths: branches.map(branch => route([...trunk.points, ...branch.points.slice(1)])),
         phase: index * 3.6 + side * 5.1,
         period: 16 + index * 2 + side,
         speed: Math.max(mobile ? 29 : 43, (trunk.length + Math.max(...branches.map(b => b.length)) + 26) / ((16 + index * 2 + side) * .72)),
@@ -181,7 +181,7 @@ export function drawArchitectureScene(ctx, scene, time, pointer, staticScene) {
     // A shared trunk arrives first; both branches depart from that exact junction.
     const sources = distance <= trunk.length
       ? [packet(ctx, trunk, distance, rgb, .8)]
-      : branches.map(branch => packet(ctx, branch, distance - trunk.length, rgb, .65));
+      : circuit.paths.map(path => packet(ctx, path, distance, rgb, .8 / circuit.paths.length));
     for (const light of sources) if (light) lights.push({ ...light, x: light.x + offset.x, y: light.y + offset.y });
     const arrival = Math.max(0, 1 - Math.abs(distance - trunk.length) / 32);
     if (arrival) {
