@@ -3006,6 +3006,8 @@ html[lang="fa"] .countdown {
     linear-gradient(#fff 0 0);
   mask-composite: exclude;
 }
+.portrait-frame > .meteor-reflection::before { content: none; }
+.portrait-frame > .meteor-reflection::after { opacity: .8; }
 .motion-paused .meteor-reflection {
   display: none;
 }

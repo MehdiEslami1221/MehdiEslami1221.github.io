@@ -356,7 +356,7 @@ function registerPanels(scope = document) {
     light.className = "meteor-reflection";
     light.setAttribute("aria-hidden", "true");
     element.append(light);
-    reflectivePanels.push({ element, light, rect: null });
+    reflectivePanels.push({ element, light, rect: null, meteorOnly: element.matches(".portrait-frame") });
   }
 }
 registerPanels();
@@ -428,7 +428,7 @@ function drawMeteor() {
   }
   return lights;
 }
-function updateReflections(lights) {
+function updateReflections(lights, meteorLights) {
   if (paused || reduced.matches || document.hidden || !lights.length) {
     reflectivePanels.forEach(({ light }) => light.style.opacity = "0");
     return;
@@ -441,14 +441,14 @@ function updateReflections(lights) {
     lastLightMeasure = time;
   }
   const radius = width < 700 ? 210 : 310;
-  for (const { light, rect } of reflectivePanels) {
+  for (const { light, rect, meteorOnly } of reflectivePanels) {
     const layers = [];
     if (rect && rect.width && rect.height) {
       const left = rect.left + measuredScrollX - scrollX;
       const top = rect.top + measuredScrollY - scrollY;
       const bounds = { left, top, right: left + rect.width, bottom: top + rect.height };
       if (bounds.bottom >= 0 && top <= height) {
-        for (const source of lights) {
+        for (const source of (meteorOnly ? meteorLights : lights)) {
           const hit = meteorReflection(bounds, source, radius);
           // Distance to the rectangle only culls. The gradient accounts for
           // distance at each pixel, so the edge does not attenuate it twice.
@@ -538,7 +538,7 @@ function draw() {
   }
   const meteor = drawMeteor();
   if (meteor) lights.push(...meteor);
-  updateReflections(lights);
+  updateReflections(lights, meteor ?? []);
 }
 
 function frame(timestamp) {
