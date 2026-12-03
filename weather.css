@@ -60,3 +60,23 @@
 @media print { #local-weather { display:none; } }
 .wx-panel form { padding:0; border:0; background:transparent; }
 .wx-panel label,.wx-panel input { margin:0; }
+.wx-toggle,.wx-tip,.wx-panel {
+  background:rgb(17 25 21 / 78%);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.wx-report { background:linear-gradient(145deg,#71978324,#0c161966); }
+.wx-updated,.wx-outlook { display:block; line-height:1.55; }
+.wx-updated { max-width:67%; color:#c1cbc0; font-size:.72rem; }
+.wx-outlook:not(:empty) { margin-top:8px; padding-block-start:7px; border-block-start:1px solid #c5d8ca33; color:#e4edda; }
+.wx-scene[data-sky="partly"] b { animation:wx-cross 8s ease-in-out infinite alternate; }
+@keyframes wx-cross { from { transform:translateX(-11px); } to { transform:translateX(15px); } }
+.wx-scene[data-intensity="light"]:is([data-sky="rain"],[data-sky="snow"],[data-sky="sleet"]) em {
+  width:2px; box-shadow:21px -2px currentColor; color:#a5c9d5; animation-duration:1.5s;
+}
+.wx-scene[data-intensity="heavy"] em {
+  box-shadow:-7px -3px #a5c9d5,6px -5px #a5c9d5,13px 1px #b6d2db,19px -3px #a5c9d5,27px 2px #b6d2db;
+  animation-duration:.65s;
+}
+.wx-scene[data-sky="snow"][data-intensity="heavy"] em { animation-duration:1.3s; }
+@media (prefers-reduced-transparency:reduce) { .wx-toggle,.wx-tip,.wx-panel { background:#121913; backdrop-filter:none; } }
