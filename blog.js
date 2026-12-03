@@ -3,7 +3,8 @@ export function createBlogSection(root, getLanguage) {
   if (!root) return { render() {}, load() {} };
   const grid = root.querySelector(".blog-post-grid"),
     status = root.querySelector(".blog-status"),
-    retry = root.querySelector(".blog-retry");
+    retry = root.querySelector(".blog-retry"),
+    fallback = root.querySelector(".blog-fallback");
   let feed,
     state = "idle",
     pending = false;
@@ -36,6 +37,7 @@ export function createBlogSection(root, getLanguage) {
       return;
     }
     const posts = recentBlogPosts(feed, language);
+    if (fallback) fallback.hidden = posts.length > 0;
     grid.replaceChildren();
     grid.dataset.count = String(posts.length);
     grid.style.setProperty("--post-columns", String(Math.max(1, posts.length)));

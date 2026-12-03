@@ -82,6 +82,7 @@ export const services = [
     slug: "custom-web-applications",
     code: "{ app }",
     project: "warehouse",
+    caseStudy: "gorgan-warehouse",
     image: "warehouse",
     repo: "gorgan-warehouse",
     en: {
@@ -104,7 +105,7 @@ export const services = [
       decision:
         "We decide who can view and edit each type of record, where the data will be stored and how it will be backed up. These decisions help determine the database, login system and hosting the application needs.",
       example:
-        "In Gorgan Warehouse, I implemented stock receipts, staff handovers, automatic document numbers and inventory reports. Outgoing quantities are checked against available stock.",
+        "In the municipal warehouse system, I implemented stock receipts, staff handovers, automatic document numbers and inventory reports. Outgoing quantities are checked against available stock.",
       start:
         "Describe one of your daily tasks and share a blank form or sample report with personal details removed. Tell me who uses it, what needs approval and where delays or mistakes happen. We can use that to agree on the first version.",
       faqs: [
@@ -138,7 +139,7 @@ export const services = [
       ],
       "decisionTitle": "دسترسی کاربران و نگهداری اطلاعات",
       "decision": "مشخص می‌کنیم هر کاربر چه اطلاعاتی را ببیند و چه چیزهایی را تغییر دهد. محل ذخیرهٔ اطلاعات، روش پشتیبان‌گیری و میزبانی سامانه هم از ابتدا بررسی می‌شوند. انتخاب پایگاه داده و روش ورود کاربران بر اساس همین نیازها انجام می‌شود.",
-      "example": "در پروژهٔ انبار گرگان، ثبت ورود کالا، تحویل به کارکنان، شماره‌گذاری خودکار اسناد و گزارش موجودی را پیاده‌سازی کرده‌ام. هنگام ثبت خروج، موجودی کالا نیز بررسی می‌شود.",
+      "example": "در سامانهٔ انبارداری شهرداری، ثبت ورود کالا، تحویل به کارکنان، شماره‌گذاری خودکار اسناد و گزارش موجودی را پیاده‌سازی کرده‌ام. هنگام ثبت خروج، موجودی کالا نیز بررسی می‌شود.",
       "start": "یکی از کارهای روزمرهٔ مجموعه را توضیح دهید و اگر می‌توانید، فرم خالی یا نمونه‌گزارشی بدون اطلاعات شخصی بفرستید. بگویید چه کسانی با آن کار می‌کنند، چه مراحلی به تأیید نیاز دارد و کجا خطا یا تأخیر پیش می‌آید. با این اطلاعات، امکانات نسخهٔ اول را مشخص می‌کنیم.",
       "faqs": [
         [

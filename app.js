@@ -12,7 +12,7 @@ import {
 import { HOME_SEO, SITE_URL, homeSchema } from "./seo.mjs?v=20261123-copy1";
 import { quotes } from "./content/quotes.mjs?v=20261124-quotes1";
 import { createQuoteRotation, QUOTE_INTERVAL } from "./quote-rotation.mjs?v=20261124-ring1";
-import { createBlogSection } from "./blog.js?v=20261127-space1";
+import { createBlogSection } from "./blog.js?v=20261203-blog-discovery1";
 import { createArchitectureScene, drawArchitectureScene } from "./architecture-scene.mjs?v=20261201-light1";
 ("use strict");
 const $ = (selector) => document.querySelector(selector);
