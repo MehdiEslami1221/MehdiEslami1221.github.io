@@ -1,0 +1,62 @@
+#local-weather {
+  position: fixed; z-index: 35; inset-inline-end: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom)); width: max-content;
+  max-width: calc(100vw - 32px); color: #e7ece5; font: inherit;
+}
+#local-weather [hidden], #local-weather[hidden] { display:none; }
+#local-weather button, #local-weather input { font: inherit; color: inherit; }
+#local-weather button { cursor:pointer; }
+.wx-toggle,.wx-tip,.wx-panel {
+  background:#121913; border:1px solid #57664a; border-radius:16px;
+  box-shadow:0 6px 24px #0005;
+}
+.wx-toggle { min-height:42px; padding:4px 14px; display:flex; align-items:center; gap:8px; margin-inline-start:auto; }
+.wx-toggle span,.wx-report a { color:#bdf36e; }
+.wx-tip,.wx-panel { position:absolute; inset-inline-end:0; bottom:calc(100% + 8px); }
+.wx-tip { display:flex; padding:3px; white-space:nowrap; }
+.wx-tip button,.wx-close,.wx-location { background:transparent; border:0; padding:8px 12px; }
+.wx-panel { width:min(308px, calc(100vw - 32px)); padding:16px; max-height:calc(100dvh - 90px); overflow:auto; }
+.wx-panel header { display:flex; align-items:center; justify-content:space-between; }
+.wx-close,.wx-dismiss { font-size:1.3rem!important; }
+.wx-panel form { margin-top:12px; }
+.wx-panel label,.wx-range,.wx-status { display:block; font-size:.8rem; }
+.wx-panel form div { display:flex; gap:6px; margin-top:5px; }
+.wx-panel input,.wx-search { border:1px solid #4f594e; border-radius:8px; padding:7px; background:#0d120e; }
+.wx-panel input { width:0; flex:1; }
+.wx-search { background:#26321f; }
+.wx-location { color:#c0ee8c!important; padding-inline:0; }
+.wx-status,.wx-range { color:#c1cbc0; }
+.wx-report { position:relative; isolation:isolate; overflow:hidden; background:#18241f; border-radius:12px; padding:12px; }
+.wx-temp,.wx-condition,.wx-report a { display:block; }
+.wx-temp { font-size:2rem; text-align:match-parent; line-height:1.3; }
+.wx-report a { width:max-content; font-size:.7rem; margin-top:6px; }
+.wx-city { max-width:60%; overflow-wrap:anywhere; }
+.wx-scene { position:absolute; inset-inline-end:7px; top:10px; width:84px; height:65px; overflow:hidden; pointer-events:none; }
+.wx-scene i,.wx-scene b,.wx-scene em { display:none; position:absolute; }
+.wx-scene:is([data-sky="clear"],[data-sky="night"],[data-sky="partly"]) i {
+  display:block; left:38px; top:9px; width:25px; height:25px; border-radius:50%;
+  background:#f4cd76; box-shadow:0 0 15px #ecc16e70; animation:wx-sun 4s ease-in-out infinite alternate;
+}
+.wx-scene.wx-dark i { background:transparent; box-shadow:-7px 4px 0 #e1e9ed; animation:wx-cloud 7s ease-in-out infinite alternate; }
+.wx-scene:not([data-sky="clear"],[data-sky="night"],[data-sky="other"]) b {
+  display:block; left:15px; top:23px; width:48px; height:15px; border-radius:16px; background:#aebec4;
+  animation:wx-cloud 5s ease-in-out infinite alternate;
+}
+.wx-scene b::before,.wx-scene b::after {
+  content:""; position:absolute; background:inherit; border-radius:50%; width:23px; height:23px; left:8px; bottom:2px;
+}
+.wx-scene b::after { width:16px; height:16px; left:27px; }
+.wx-scene:is([data-sky="rain"],[data-sky="sleet"],[data-sky="thunder"],[data-sky="snow"]) em {
+  display:block; left:24px; top:39px; width:2px; height:8px; border-radius:3px; background:#88c9dd;
+  box-shadow:12px -4px #88c9dd,25px 1px #88c9dd; animation:wx-fall .95s linear infinite;
+}
+.wx-scene[data-sky="snow"] em,.wx-scene[data-sky="sleet"] em { width:4px; height:4px; background:white; box-shadow:12px -4px #dce5e6,25px 1px #e6edee; animation-duration:2s; }
+.wx-scene[data-sky="fog"] em { display:block; left:12px; top:42px; width:47px; height:2px; background:#aebbb7; box-shadow:6px 5px #95a29f; animation:wx-cloud 4s ease-in-out infinite alternate-reverse; }
+.wx-scene[data-sky="thunder"] i { display:block; left:41px; top:34px; background:#e9cf87; width:11px; height:18px; clip-path:polygon(55% 0,100% 0,70% 40%,100% 40%,10% 100%,38% 55%,0 55%); }
+@keyframes wx-cloud { to { transform:translateX(6px); } }
+@keyframes wx-sun { to { transform:scale(1.09); box-shadow:0 0 21px #ecc16e80; } }
+@keyframes wx-fall { from { opacity:0; transform:translate(2px,-3px); } 25% { opacity:1; } to { opacity:0; transform:translate(-3px,13px); } }
+@media(prefers-reduced-motion:reduce) { .wx-scene * { animation:none!important; } }
+@media print { #local-weather { display:none; } }
+.wx-panel form { padding:0; border:0; background:transparent; }
+.wx-panel label,.wx-panel input { margin:0; }
