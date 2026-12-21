@@ -69,3 +69,33 @@
   .featured-work figure { overflow: hidden; border-radius: 12px; }
   .featured-work img { height: 13.5rem; object-fit: cover; object-position: 70% top; }
 }
+
+.navachin { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.nava-label { color: var(--accent); font-size: .82rem; margin-bottom: .6rem; }
+.navachin .featured-copy p { margin: .7rem 0; line-height: 1.85; }
+.nava-links { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.nava-links .button { padding-inline: 1rem; min-height: 44px; }
+.navachin .nava-screens {
+  display: grid;
+  grid-template-columns: 29% 34% 29%;
+  justify-content: space-between;
+  align-items: center;
+  background: radial-gradient(ellipse, #7054cd35, transparent 72%);
+  overflow: visible;
+}
+.navachin .nava-screens img {
+  height: auto;
+  filter: none;
+  border-radius: clamp(7px, 1.25vw, 18px);
+  box-shadow: 0 12px 30px #0005;
+}
+.navachin .nava-screens img:first-child { transform: rotate(-4deg); }
+.navachin .nava-screens img:last-child { transform: rotate(4deg); }
+@media (max-width: 850px) {
+  .navachin { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .navachin .nava-screens { width: 96%; max-width: 540px; margin-inline: auto; }
+}
+@media (max-width: 440px) {
+  .nava-links .button { flex: 1 1 auto; padding-inline: .55rem; }
+}
+
